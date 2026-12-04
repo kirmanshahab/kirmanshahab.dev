@@ -1,0 +1,46 @@
+---
+slug: team-chat
+title: Slack-style team chat inside a multi-tenant CRM
+summary: Channels, direct messages, presence and typing on Socket.IO, built so a message can only ever reach the right company and the right conversation.
+period: 2025 – 2026
+role: Technical Architect
+order: 4
+featured: false
+status: published
+cover: chat
+tldr:
+  - Built channels and direct messages with presence, typing indicators, member roles and live membership changes on Socket.IO.
+  - Every socket proves who it is at the handshake, and every event is checked against conversation membership before it is relayed.
+  - Runs across several server instances through a Redis adapter, with one shared connection per browser tab.
+stack: [Socket.IO, Redis, NestJS, React, MongoDB]
+---
+
+## Context
+
+The CRM's users wanted to talk to each other without leaving the app. The chat had to feel like Slack, with channels, direct messages, who is online and who is typing, and it had to respect the same rule as the rest of the product: one company can never see another company's data.
+
+## Rooms as the security model
+
+Every socket joins three kinds of rooms when it connects: one for the user, one for the company and one for each conversation the user belongs to.
+
+- The **user room** reaches every tab and device a person has open.
+- The **company room** carries presence, so "online" never leaks across companies.
+- A **conversation room** carries messages and typing for the people in it.
+
+When someone is added to a conversation, their open sockets join its room straight away, so they get the next message without reconnecting. When someone is removed or a conversation is deleted, they are told first and then taken out of the room, so no later event can reach them.
+
+## Who is allowed in
+
+A valid token is not enough. At the handshake the server checks the JWT signature, then loads the user and rejects anyone who has been deactivated, so a suspended employee cannot keep reading live chat until their token expires. The company comes from the database, never from what the client sends.
+
+The token travels in the handshake body, not the URL, so it never ends up in proxy logs. An origin allowlist stops another website from opening a logged-in user's chat socket. And before relaying a typing event, the server checks the sender is in that conversation, so nobody can inject events into a conversation they are not part of.
+
+## Messages go through the API
+
+Sending a message is a normal API call, not a socket event. The message is validated, permission-checked and saved first, and only then pushed to the conversation room. The socket is the fast notification layer and the database is the record, so someone who was offline loads what they missed when they come back.
+
+## Scale and the browser
+
+A Redis adapter lets several server instances share rooms, so a message sent through one instance reaches people connected to another. On the frontend, one reference-counted connection per tab replaced components opening their own, which used to mean up to four sockets per tab.
+
+When an administrator freezes a company, every chat socket of that company is dropped on every instance, and reconnecting is refused.

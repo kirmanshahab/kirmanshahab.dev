@@ -1,0 +1,36 @@
+---
+slug: automation-engine
+title: An n8n-style workflow automation engine inside the CRM
+summary: A visual builder where each company wires triggers, conditions and actions into its own workflows, with connected apps and a history of every run.
+period: 2025 – 2026
+role: Technical Architect
+order: 5
+featured: false
+status: published
+cover: automation
+tldr:
+  - Built a visual workflow builder in the CRM, with webhook and event triggers, If and Switch routing, and actions across CRM modules and connected apps.
+  - Connected outside apps such as Google Sheets and Zoho through OAuth credentials stored per company.
+  - Every run is recorded step by step, so a user can see what each step received and returned.
+stack: [NestJS, React, BullMQ, MongoDB, OAuth]
+---
+
+## Context
+
+Every client company runs its business a little differently. Instead of building each client's process by hand, we gave them a builder: pick a trigger, add conditions, add actions, and switch the workflow on.
+
+We modelled the behaviour on n8n, because many users already knew it, but built the engine inside the CRM so workflows could use CRM data and permissions directly.
+
+## How a workflow runs
+
+A workflow starts from a trigger: a CRM event, such as a new lead, or an inbound webhook from another system. Each webhook request becomes one item that flows through the steps, which is how n8n behaves, so the editor shows what users expect.
+
+**If** and **Switch** steps route items down different branches. A router with nothing to route runs no branch, rather than guessing. Activating and deactivating a workflow registers and removes its triggers cleanly.
+
+## Connected apps
+
+Credentials for outside apps such as Google Sheets and Zoho are connected through OAuth and stored per company. We asked for the same permissions n8n does, so users see a familiar consent screen, and handled each provider's quirks, such as Zoho's region setting.
+
+## Seeing what happened
+
+Each run is saved step by step: what each step received, what it returned and where it failed. When a workflow misbehaves, the user can open the run and see exactly which step went wrong, without asking us.

@@ -1,4 +1,4 @@
-import { Blocks, Bot, CakeSlice, Network, ShoppingBag, Smartphone, Workflow } from "lucide-react";
+import { Blocks, Bot, CakeSlice, GitBranch, MessagesSquare, Network, ShoppingBag, Smartphone, Workflow } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 // One calm, warm panel per case study, built only from design tokens.
@@ -10,6 +10,8 @@ const art: Record<string, { icon: LucideIcon; angle: number; sun: number; accent
   chain: { icon: Blocks, angle: 220, sun: 14, accent: 24 },
   mobile: { icon: Smartphone, angle: 150, sun: 26, accent: 18 },
   bakery: { icon: CakeSlice, angle: 135, sun: 32, accent: 20 },
+  chat: { icon: MessagesSquare, angle: 180, sun: 22, accent: 14 },
+  automation: { icon: GitBranch, angle: 110, sun: 30, accent: 12 },
 };
 
 export function CoverArt({ cover, className = "" }: { cover: string; className?: string }) {

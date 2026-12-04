@@ -20,7 +20,7 @@ export function ProofStrip() {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-small text-muted">Maple Connect, the multi-tenant CRM I lead at XisLabs.</p>
+      <p className="mt-3 text-small text-muted">The multi-tenant CRM I lead at XisLabs.</p>
     </section>
   );
 }

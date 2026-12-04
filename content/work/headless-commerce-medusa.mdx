@@ -1,22 +1,36 @@
 ---
 slug: headless-commerce-medusa
-title: Headless commerce on MedusaJS
-summary: A Medusa backend and Next.js storefront for a client, with instant product search, multiple regions and two payment providers.
+title: WoodUImagine, a photo-on-wood store on MedusaJS
+summary: A headless store where customers upload their own photo, preview it on wood in real time and order, with an admin dashboard and a React Native app.
 period: 2023 – 2025
 role: Full-stack engineer
-order: 4
+order: 6
 featured: false
-status: draft
+status: published
 cover: commerce
 tldr:
-  - Built a client storefront on a MedusaJS backend with a Next.js frontend.
-  - Added instant product search.
-  - Supported multiple regions and a dual Stripe + PayPal checkout.
-stack: [MedusaJS, Next.js, Stripe, PayPal]
+  - Built the storefront where customers upload a photo, preview it on wooden planks in real time, choose colours and check out with Stripe or PayPal.
+  - Extended the MedusaJS backend with custom TypeORM entities and migrations on PostgreSQL, and an admin dashboard for orders, reports and shipping.
+  - Followed it with a React Native app for iOS and Android on the same backend.
+stack: [MedusaJS, TypeORM, PostgreSQL, React, Node.js, Express, React Native, Stripe, PayPal]
 ---
 
 ## Context
 
-The client needed a storefront it could shape freely, so we chose headless commerce: Medusa handles products, carts, orders and regions, and a Next.js storefront handles everything the customer sees.
+WoodUImagine sells photos printed on wooden planks. The hard part of selling a custom product online is confidence: a customer will not order until they can see what they will get.
 
-The full write-up is being written now.
+## Live preview
+
+On the storefront, a customer uploads their own picture and sees it on the wood straight away. They can change the colour and see the result update as they go, then order the exact version they previewed.
+
+## The backend
+
+We chose headless commerce: MedusaJS handles products, carts, orders and payments, and our frontend handles everything the customer sees. Medusa is built on TypeORM, so the custom data the business needed, such as the customer's photo and choices for each order, went in as our own TypeORM entities and migrations on PostgreSQL. Checkout supports Stripe and PayPal.
+
+## Running the business
+
+Every order lands in an admin dashboard with the customer's photo and choices, shipping details and reports, so the team can produce and ship without chasing information.
+
+## Mobile
+
+After the web store, we built a React Native app for iOS and Android on the same backend, so the catalogue, orders and payments stay in one place.
