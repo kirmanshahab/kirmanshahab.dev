@@ -1,0 +1,46 @@
+---
+slug: sale-tracker
+title: Sale Tracker, a live sale board for Pakistani fashion brands
+summary: A Python data pipeline and a Next.js site that show which brands are on sale, how big the discount really is, and when the next sale starts.
+period: Dec 2026 – Present
+role: Architect and developer
+order: 9
+featured: false
+status: published
+cover: sale
+tldr:
+  - Built a Python pipeline (SQLAlchemy, Alembic, pydantic, pytest) on scheduled GitHub Actions that keeps price history and works out real discounts from actual prices, not banner claims.
+  - Built the Next.js and Prisma site on Neon Postgres, with brand, category and campaign pages, anonymous click tracking and an owner admin.
+  - When brand sites blocked automated access, kept the rules instead of working around them, and turned the product into a curated board fed by owner checks, newsletters and visitor tips.
+stack: [Python, SQLAlchemy, Alembic, pydantic, pytest, Next.js, Prisma, Neon Postgres, GitHub Actions, Netlify]
+---
+
+## Context
+
+In Pakistan, fashion brands announce sales with banners like "up to 70% off", and shoppers check a dozen sites to find out who is actually on sale. Sale Tracker puts it on one board: which brands are on sale right now, what is discounted, and when the next sale starts. It is launching before the 2027 Eid sales.
+
+## Two languages, one database
+
+The data side is Python 3.12: per-platform adapters, a discount engine and scheduled jobs on GitHub Actions. The site is Next.js with Prisma, on Neon serverless Postgres.
+
+Two codebases writing to one database is where things go wrong, so ownership is strict. Alembic migrations in Python are the only source of the schema. Prisma reads the schema with `db pull` and never migrates. The site may write only a few tables, such as clicks, subscribers and visitor tips, and a database constraint stops it writing anything that claims to be scraped data.
+
+## Real discounts, not banner claims
+
+For each brand, the pipeline compares current prices with original prices and keeps a history whenever a price changes. From that it works out the average discount, the share of the catalogue on sale and the biggest discount. A banner's "up to 70%" is stored as text, as the brand's claim, never as the figure the site shows.
+
+## When the sites said no
+
+The plan was to read public product data from brand sites, politely: an honest bot name, a few seconds between requests, and robots.txt and each site's terms checked brand by brand in a registry.
+
+In testing, the platforms answered with blocks and rate limits. I treated that as "no automated access" rather than working around it from other machines. The product changed to a curated board:
+
+- **Owner checks** through an admin page.
+- **Brand newsletters**, read from a dedicated inbox without changing it, turned into draft entries that wait for approval.
+- **Visitor tips**, shown as reported until checked.
+
+Each is labelled "Sale reported". Only brands that give written permission, or that share data through affiliate feeds, are read automatically, and only those can show "Real discount verified".
+
+## Privacy and cost
+
+Click tracking is anonymous: an outbound link records the brand, the product, the page and the time, then redirects. No IP addresses, fingerprints or user IDs are stored. Alerts are opt-in with one-click unsubscribe. Everything runs on free tiers, and the scheduled jobs are sized to fit the free GitHub Actions minutes.
