@@ -48,6 +48,7 @@ export const resume = {
   skills: [
     ["Frontend", "React, Next.js (App Router), TypeScript, React Native, React Query, Redux Toolkit, Zustand, Tailwind, shadcn/Radix, MUI, accessibility, RTL"],
     ["Backend", "Node.js, NestJS, Express, REST, GraphQL, WebSockets (Socket.IO and a Redis adapter), BullMQ, webhooks"],
+    ["Python", "Python 3.12, SQLAlchemy 2, Alembic, pydantic, httpx, pytest (personal projects; growing)"],
     ["Data", "PostgreSQL, TypeORM, MongoDB (Mongoose), MySQL, Redis"],
     ["Security", "JWT, RBAC, multi-tenant isolation, OWASP practices, webhook signature checks, rate limiting, audit logging"],
     ["DevOps & testing", "Docker, GitHub Actions (CI/CD), Linux, Caddy, DigitalOcean, Vercel, Jest, Supertest, Vitest, Playwright"],
